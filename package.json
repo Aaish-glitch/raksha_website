@@ -1,0 +1,40 @@
+{
+  "name": "fashion-ecommerce",
+  "version": "1.0.0",
+  "description": "Dynamic Fashion E-Commerce Website",
+  "main": "dist/backend/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "start:all": "concurrently -n backend,frontend,analytics,inventory --kill-others \"cd backend && npm run dev\" \"cd frontend && npm run dev\" \"cd python-services/analytics && python app.py\" \"cd python-services/inventory && python app.py\"",
+    "smoke:test": "node scripts/smoke-test.mjs",
+    "build": "npm run build:backend && npm run build:frontend",
+    "build:backend": "cd backend && npm run build",
+    "build:frontend": "cd frontend && npm run build",
+    "test": "npm run test:backend && npm run test:frontend",
+    "test:backend": "cd backend && npm run test",
+    "test:frontend": "cd frontend && npm run test",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up",
+    "docker:down": "docker-compose down",
+    "lint": "npm run lint:backend && npm run lint:frontend",
+    "lint:backend": "cd backend && npm run lint",
+    "lint:frontend": "cd frontend && npm run lint"
+  },
+  "keywords": [
+    "fashion",
+    "ecommerce",
+    "typescript",
+    "nodejs"
+  ],
+  "author": "Raksha Fashion",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  },
+  "dependencies": {
+    "fashion-ecommerce-backend": "file:backend"
+  }
+}
